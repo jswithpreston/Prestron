@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { FadeIn, StaggerChildren, StaggerItem } from "@/components/MotionWrapper";
-import CTA from "@/components/CTA";
+import { FadeIn } from "@/components/MotionWrapper";
+import Opening from "@/components/Opening";
+import SectionHead from "@/components/SectionHead";
+import Closing from "@/components/Closing";
 
 export const metadata: Metadata = {
   title: "What We Build",
@@ -11,91 +13,87 @@ export const metadata: Metadata = {
   },
 };
 
+const QUESTIONS = [
+  "Does it solve a real, specific problem?",
+  "Is the problem painful enough that people already pay to solve it, one way or another?",
+  "Can technology solve it meaningfully better?",
+  "Can it sustain itself as a business?",
+  "Can it scale beyond its first customers?",
+  "Does building it result in something Prestron owns outright?",
+];
+
 export default function WhatWeBuild() {
   return (
     <>
-      <section className="hero" aria-label="What We Build">
-        <div className="container">
-          <FadeIn delay={0.1} direction="none">
-            <p className="hero__brand">Prestron</p>
-          </FadeIn>
-          <FadeIn delay={0.2} direction="up">
-            <h1 className="hero__headline">What We Build</h1>
-          </FadeIn>
+      <Opening
+        label="What we build"
+        title={["Products it owns.", "Systems it chooses."]}
+        lede="The products Prestron owns, and the custom systems it builds for selective partners."
+      />
+
+      <section className="section" aria-label="Products">
+        <div className="wrap">
+          <SectionHead index="01" label="Products">
+            <p className="t-statement">
+              Each product carries its own name, serves its own market, and stands on its
+              own.
+            </p>
+            <p className="t-body" style={{ marginTop: "clamp(24px, 3vw, 40px)" }}>
+              Separate from Prestron at the surface, connected to it in ownership and
+              standard. Before Prestron builds a product, it has to hold up against six
+              questions.
+            </p>
+          </SectionHead>
+
+          <ol
+            style={{
+              listStyle: "none",
+              margin: "clamp(48px, 6vw, 96px) 0 0",
+              padding: 0,
+            }}
+          >
+            {QUESTIONS.map((q, i) => (
+              <FadeIn key={q} direction="none" delay={i * 0.05}>
+                <li className="grid12 index-row">
+                  <span className="mono index-row__num">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p className="t-heading index-row__wide" style={{ maxWidth: "28em" }}>
+                    {q}
+                  </p>
+                </li>
+              </FadeIn>
+            ))}
+          </ol>
+
+          <div className="grid12" style={{ marginTop: "var(--spacing-2xl)" }}>
+            <p className="t-body col-body">
+              If the answer is consistently no, it doesn&apos;t get built, regardless of
+              whether it&apos;s technically interesting.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="container content-section">
-        <hr className="hairline" aria-hidden="true" />
-        <FadeIn>
-          <h2 className="content-section__title">Products</h2>
-        </FadeIn>
-        <FadeIn delay={0.1}>
-          <div className="content-section__body">
-            <p>
-              Prestron builds technology products it owns outright. Each carries
-              its own name, serves its own market, and stands on its own —
-              separate from Prestron at the surface, connected to it in ownership
-              and standard.
+      <section className="section" aria-label="Custom systems">
+        <div className="wrap">
+          <SectionHead index="02" label="Custom systems">
+            <p className="t-statement">Chosen for fit, not availability.</p>
+            <p className="t-body" style={{ marginTop: "clamp(24px, 3vw, 40px)" }}>
+              Prestron partners selectively with organizations and institutions that have
+              meaningful problems and the standards to match. This is not general
+              development work.
             </p>
-            <p>
-              Before Prestron builds a product, it has to hold up against a few
-              questions:
+            <p className="t-body">
+              A custom engagement typically starts where an organization is already
+              running real operations, and the software is expected to hold up under that
+              weight. Not a prototype. A system.
             </p>
-          </div>
-        </FadeIn>
-        <FadeIn delay={0.2}>
-          <ul className="question-list">
-            <li>— Does it solve a real, specific problem?</li>
-            <li>
-              — Is the problem painful enough that people already pay to solve
-              it, one way or another?
-            </li>
-            <li>— Can technology solve it meaningfully better?</li>
-            <li>— Can it sustain itself as a business?</li>
-            <li>— Can it scale beyond its first customers?</li>
-            <li>
-              — Does building it result in something Prestron owns outright?
-            </li>
-          </ul>
-        </FadeIn>
-        <FadeIn delay={0.3}>
-          <div className="content-section__body">
-            <p>
-              If the answer is consistently no, it doesn&apos;t get built —
-              regardless of whether it&apos;s technically interesting.
-            </p>
-          </div>
-        </FadeIn>
+          </SectionHead>
+        </div>
       </section>
 
-      <section className="container content-section">
-        <hr className="hairline" aria-hidden="true" />
-        <FadeIn>
-          <h2 className="content-section__title">Custom Systems</h2>
-        </FadeIn>
-        <FadeIn delay={0.1}>
-          <div className="content-section__body">
-            <p>
-              Prestron partners selectively with organizations and institutions
-              that have meaningful problems and the standards to match. This is
-              not general development work. Engagements are chosen for fit, not
-              availability.
-            </p>
-            <p>
-              A custom engagement typically starts where an organization is
-              already running real operations, and the software is expected to
-              hold up under that weight — not a prototype, a system.
-            </p>
-          </div>
-        </FadeIn>
-      </section>
-
-      <CTA
-        title="Have a problem worth solving?"
-        text="If you have a real, specific problem that technology could solve meaningfully better, we want to hear about it."
-        label="Start the conversation →"
-      />
+      <Closing text="Have a problem worth solving" />
     </>
   );
 }

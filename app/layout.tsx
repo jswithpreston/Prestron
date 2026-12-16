@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import PostHogProvider from "@/components/PostHogProvider";
 import PostHogPageView from "@/components/PostHogPageView";
 import CookieConsent from "@/components/CookieConsent";
+import MotionProvider from "@/components/MotionProvider";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -53,9 +54,7 @@ export const metadata: Metadata = {
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
     ],
-    apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
@@ -67,12 +66,17 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`}>
       <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <PostHogProvider>
-          <PostHogPageView />
-          <Nav />
-          <main id="main">{children}</main>
-          <Footer />
-          <CookieConsent />
+          <MotionProvider>
+            <PostHogPageView />
+            <Nav />
+            <main id="main">{children}</main>
+            <Footer />
+            <CookieConsent />
+          </MotionProvider>
         </PostHogProvider>
       </body>
     </html>

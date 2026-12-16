@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ReactNode } from "react";
+import { CSSProperties, ReactNode } from "react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -10,6 +10,7 @@ interface FadeInProps {
   delay?: number;
   duration?: number;
   className?: string;
+  style?: CSSProperties;
   direction?: "up" | "down" | "left" | "right" | "none";
   distance?: number;
 }
@@ -17,10 +18,11 @@ interface FadeInProps {
 export function FadeIn({
   children,
   delay = 0,
-  duration = 0.6,
+  duration = 0.9,
   className,
+  style,
   direction = "up",
-  distance = 24,
+  distance = 12,
 }: FadeInProps) {
   const directionMap = {
     up: { y: distance },
@@ -37,6 +39,7 @@ export function FadeIn({
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration, delay, ease: EASE }}
       className={className}
+      style={style}
     >
       {children}
     </motion.div>
@@ -82,7 +85,7 @@ export function StaggerItem({ children, className }: StaggerItemProps) {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 16 },
+        hidden: { opacity: 0, y: 12 },
         visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
       }}
       className={className}

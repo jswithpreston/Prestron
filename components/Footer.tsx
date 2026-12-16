@@ -4,39 +4,61 @@ import Image from "next/image";
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <div className="container">
-        <div className="site-footer__inner">
-          <Image
-            src="/Prestron_logo2.png"
-            alt=""
-            width={28}
-            height={28}
-            className="site-footer__logo-img"
-          />
-          <nav className="site-footer__nav" aria-label="Footer">
+      <div className="wrap">
+        <div className="grid12 site-footer__top">
+          <div className="site-footer__mark">
+            <Image src="/prestron-mark.png" alt="Prestron" width={29} height={32} />
+          </div>
+          <div className="site-footer__col site-footer__col--a">
+            <h2 className="mono">Company</h2>
             <ul>
-              <li><Link href="/">Home</Link></li>
-              <li><Link href="/what-we-build">What We Build</Link></li>
-              <li><Link href="/approach">Approach</Link></li>
-              <li><Link href="/faq">FAQ</Link></li>
-              <li><Link href="/contact">Contact</Link></li>
-              <li><Link href="/privacy">Privacy</Link></li>
-              <li><Link href="/terms">Terms</Link></li>
+              <li>
+                <Link className="link-quiet" href="/what-we-build">
+                  What We Build
+                </Link>
+              </li>
+              <li>
+                <Link className="link-quiet" href="/approach">
+                  Approach
+                </Link>
+              </li>
+              <li>
+                <Link className="link-quiet" href="/faq">
+                  FAQ
+                </Link>
+              </li>
             </ul>
-          </nav>
-          <div className="site-footer__contact">
-            <a
-              className="font-mono"
-              style={{ color: "var(--color-dusk-blue)" }}
-              href="mailto:contact@prestron.com"
-            >
-              contact@prestron.com
-            </a>
+          </div>
+          <div className="site-footer__col site-footer__col--b">
+            <h2 className="mono">Contact</h2>
+            <ul>
+              <li>
+                <a className="link-quiet" href="mailto:contact@prestron.com">
+                  contact@prestron.com
+                </a>
+              </li>
+              <li>Kampala, Uganda</li>
+            </ul>
+          </div>
+          <div className="site-footer__col site-footer__col--c">
+            <h2 className="mono">Legal</h2>
+            <ul>
+              <li>
+                <Link className="link-quiet" href="/privacy">
+                  Privacy
+                </Link>
+              </li>
+              <li>
+                <Link className="link-quiet" href="/terms">
+                  Terms
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
-        <div className="site-footer__bottom-bar">
-          <span className="font-mono">Prestron · Kampala, Uganda</span>
-          <span className="font-mono">© 2026 Prestron</span>
+        <div className="site-footer__bottom mono">
+          <span>© {new Date().getFullYear()} Prestron</span>
+          <span>Built to matter.</span>
         </div>
       </div>
     </footer>
