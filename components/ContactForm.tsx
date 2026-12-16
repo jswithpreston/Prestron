@@ -7,7 +7,9 @@ export default function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
+    "idle",
+  );
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -35,29 +37,37 @@ export default function ContactForm() {
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
       <div className="form-field">
-        <label htmlFor="name">Name</label>
+        <label className="mono" htmlFor="name">
+          Name
+        </label>
         <input
           id="name"
           type="text"
           name="name"
+          autoComplete="name"
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
       </div>
       <div className="form-field">
-        <label htmlFor="email">Email</label>
+        <label className="mono" htmlFor="email">
+          Email
+        </label>
         <input
           id="email"
           type="email"
           name="email"
+          autoComplete="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
       </div>
       <div className="form-field">
-        <label htmlFor="message">Message</label>
+        <label className="mono" htmlFor="message">
+          What are you trying to solve?
+        </label>
         <textarea
           id="message"
           name="message"
@@ -66,18 +76,19 @@ export default function ContactForm() {
           onChange={(e) => setMessage(e.target.value)}
         />
       </div>
-      <button
-        type="submit"
-        className="submit-btn"
-        disabled={status === "submitting"}
-      >
-        {status === "submitting" ? "Sending…" : "Send message"}
+      <button type="submit" className="submit-btn" disabled={status === "submitting"}>
+        <span>{status === "submitting" ? "Sending…" : "Send message"}</span>
+        <span aria-hidden="true">→</span>
       </button>
       {status === "success" && (
-        <p className="form-success">Message sent. We&apos;ll be in touch.</p>
+        <p className="form-status" role="status">
+          Message sent. Prestron will be in touch.
+        </p>
       )}
       {status === "error" && (
-        <p style={{ color: "#c00" }}>Something went wrong. Please try again.</p>
+        <p className="form-status" role="alert">
+          Something went wrong. Please try again, or write to contact@prestron.com.
+        </p>
       )}
     </form>
   );
