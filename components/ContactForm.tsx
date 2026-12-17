@@ -7,6 +7,7 @@ export default function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [company, setCompany] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
     "idle",
   );
@@ -19,12 +20,12 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message, company }),
       });
 
       if (!res.ok) throw new Error("Failed to send");
 
-      posthog.capture("contact_form_submitted", { name, email });
+      posthog.capture("contact_form_submitted");
       setStatus("success");
       setName("");
       setEmail("");
@@ -36,6 +37,17 @@ export default function ContactForm() {
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
+      {/* Spam trap, hidden from people and assistive technology. */}
+      <input
+        type="text"
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        value={company}
+        onChange={(e) => setCompany(e.target.value)}
+        style={{ display: "none" }}
+      />
       <div className="form-field">
         <label className="mono" htmlFor="name">
           Name
@@ -46,6 +58,7 @@ export default function ContactForm() {
           name="name"
           autoComplete="name"
           required
+          maxLength={100}
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
@@ -60,6 +73,7 @@ export default function ContactForm() {
           name="email"
           autoComplete="email"
           required
+          maxLength={254}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
@@ -72,6 +86,7 @@ export default function ContactForm() {
           id="message"
           name="message"
           required
+          maxLength={5000}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
         />
