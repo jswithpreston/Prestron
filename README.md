@@ -1,6 +1,6 @@
 # Prestron Website
 
-The public website for **Prestron** — a technology product house built from Kampala, Uganda. Built with Next.js 16 (App Router), Tailwind CSS v4, Motion, and PostHog analytics.
+The public website for **Prestron** — a technology product house built from Lira, Uganda. Built with Next.js 16 (App Router), Tailwind CSS v4, Motion, and PostHog analytics.
 
 **Live site:** [prestron.com](https://prestron.com)
 
