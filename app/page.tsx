@@ -8,7 +8,7 @@ import Principles from "@/components/Principles";
 import Closing from "@/components/Closing";
 
 export const metadata: Metadata = {
-  title: "Prestron — Technology Product House, Kampala",
+  title: "Prestron — Technology Product House, Lira",
   description:
     "A technology product house built from Uganda — building and owning its own products, and partnering selectively to build custom systems where it can bring exceptional value.",
   alternates: {
@@ -43,7 +43,7 @@ export default function Home() {
               builds.
             </p>
             <div className="col-aside mono opening__spec">
-              <span>Kampala, Uganda</span>
+              <span>Lira, Uganda</span>
               <span>00°20′N 32°35′E</span>
             </div>
           </FadeIn>
