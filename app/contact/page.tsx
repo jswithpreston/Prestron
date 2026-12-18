@@ -44,7 +44,7 @@ export default function Contact() {
               >
                 Based
               </p>
-              <p>Kampala, Uganda</p>
+              <p>Lira, Uganda</p>
             </div>
             <div className="col-body" style={{ paddingTop: 24 }}>
               <ContactForm />

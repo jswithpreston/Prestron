@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     q: "Where is Prestron based?",
-    a: "Kampala, Uganda. Uganda is the starting point. The ambition is technology that can stand in any market.",
+    a: "Lira, Uganda. Uganda is the starting point. The ambition is technology that can stand in any market.",
   },
   {
     q: "How can I contact Prestron?",

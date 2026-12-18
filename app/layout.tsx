@@ -26,7 +26,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL("https://prestron.com"),
   title: {
-    default: "Prestron — Technology Product House, Kampala",
+    default: "Prestron — Technology Product House, Lira",
     template: "%s | Prestron",
   },
   description: DESCRIPTION,

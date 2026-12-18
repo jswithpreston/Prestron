@@ -2,7 +2,7 @@
   "name": "prestron-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Prestron — Technology Product House, Kampala",
+  "description": "Prestron — Technology Product House, Lira",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

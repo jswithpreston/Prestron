@@ -37,7 +37,7 @@ export default function Footer() {
                   contact@prestron.com
                 </a>
               </li>
-              <li>Kampala, Uganda</li>
+              <li>Lira, Uganda</li>
             </ul>
           </div>
           <div className="site-footer__col site-footer__col--c">
